@@ -1,98 +1,144 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React from "react";
+import { View, Text, Image, StyleSheet, ScrollView } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function Home() {
+  const user = {
+    name: "🐉 Olá, eu sou o Leandro Sueoka 👋",
+    username: "Leandro-dsm",
+    avatar: "https://github.com/Leandro-dsm.png",
+    bio: [
+  "🎓 Estudante de Tecnologia",
+  "🏫 Fatec Registro",
+  "🎂 37 anos",
+  "💻 Desenvolvedor em formação",
+  "🧠 Tecnologias: Java, Python, JavaScript, TypeScript, Node.js",
+  "📚 Estudando Estrutura de Dados",
+  "🔥 Evoluindo diariamente como um verdadeiro Guerreiro Z do código",
+],
+    repositories: 10,
+    followers: 20,
+    following: 15,
+  };
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <ScrollView style={styles.container}>
+      {/* Avatar */}
+      <Image source={{ uri: user.avatar }} style={styles.avatar} />
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      {/* Nome */}
+      <Text style={styles.name}>{user.name}</Text>
+      <Text style={styles.username}>@{user.username}</Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      {/* Bio */}
+      {user.bio.map((item, index) => (
+        <Text key={index} style={styles.bio}>
+          {item}
+        </Text>
+      ))}
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      {/* 🔥 GIF DO VEGETA */}
+      <Image
+        source={{
+          uri: "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExeTVwZnQzbzJ6am4zdTFhdnBxa3Z4bmxiNGVxdHZpc2ZxNTZjaHdweSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/pNn4hlkovWAHfpLRRD/giphy.gif",
+        }}
+        style={styles.gif}
+      />
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      {/* Estatísticas */}
+      <View style={styles.statsContainer}>
+  <View style={styles.statBox}>
+    <Text style={styles.statNumber}>{user.repositories}</Text>
+    <Text style={styles.statLabel}>Repos</Text>
+  </View>
+
+  <View style={styles.statBox}>
+    <Text style={styles.statNumber}>{user.followers}</Text>
+    <Text style={styles.statLabel}>Seguidores</Text>
+  </View>
+
+  <View style={styles.statBox}>
+    <Text style={styles.statNumber}>{user.following}</Text>
+    <Text style={styles.statLabel}>Seguindo</Text>
+  </View>
+</View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#0d1117",
+    padding: 20,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+  avatar: {
+    width: 110,
+    height: 110,
+    borderRadius: 55,
+    alignSelf: "center",
+    marginBottom: 10,
+    borderWidth: 2,
+    borderColor: "#58a6ff",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  name: {
+    color: "#fff",
+    fontSize: 22,
+    textAlign: "center",
+    fontWeight: "bold",
   },
-  title: {
-    textAlign: 'center',
+  username: {
+    color: "#8b949e",
+    textAlign: "center",
+    marginBottom: 15,
   },
-  code: {
-    textTransform: 'uppercase',
+  bio: {
+    color: "#c9d1d9",
+    textAlign: "center",
+    marginBottom: 5,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  gif: {
+    width: 200,
+    height: 200,
+    alignSelf: "center",
+    marginTop: 20,
   },
+  card: {
+    backgroundColor: "#161b22",
+    padding: 15,
+    borderRadius: 10,
+    marginTop: 20,
+  },
+  text: {
+    color: "#c9d1d9",
+    marginBottom: 5,
+  },
+
+  statsContainer: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  marginTop: 20,
+},
+
+statBox: {
+  backgroundColor: "#161b22",
+  flex: 1,
+  marginHorizontal: 5,
+  padding: 15,
+  borderRadius: 10,
+  alignItems: "center",
+  borderWidth: 1,
+  borderColor: "#30363d",
+},
+
+statNumber: {
+  color: "#58a6ff",
+  fontSize: 18,
+  fontWeight: "bold",
+},
+
+statLabel: {
+  color: "#8b949e",
+  fontSize: 12,
+},
 });
+
